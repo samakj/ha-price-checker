@@ -1,0 +1,4 @@
+refresh_item:
+  target:
+    entity:
+      integration: price_checker

@@ -1,0 +1,24 @@
+# Everything needed to run the command line tool (scripts/check_price.py)
+# and the tests. Install into a virtual environment; see docs/development.md.
+#
+# This also installs Home Assistant. The newest release pip can find depends
+# on your Python version (Python 3.12 gets Home Assistant 2025.1, newer
+# releases need Python 3.13).
+pytest-homeassistant-custom-component
+beautifulsoup4>=4.12.0
+
+# pycares 5 does not work with the aiodns release older Home Assistant
+# versions install, which breaks every host name lookup. Home Assistant pins
+# a compatible version itself, so this only matters outside it.
+pycares<5
+
+# dprint formats the Python, Markdown, JSON and YAML files (see
+# "Formatting" in docs/development.md). dprint-py is a repackaging of the
+# official dprint program; the 0.67.2.0 wheel holds the same file as
+# dprint's own 0.67.2 release (checked by SHA-256 hash).
+dprint-py==0.67.2.0
+
+# Ruff lints and mypy type checks the Python code (settings in
+# pyproject.toml; see "Linting and type checking" in docs/development.md).
+ruff==0.17.8
+mypy==2.5.0

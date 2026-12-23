@@ -1,0 +1,63 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["pages"]
+
+[tool.ruff.lint]
+select = [
+  "E",     # pycodestyle errors
+  "W",     # pycodestyle warnings
+  "F",     # Pyflakes: unused names, undefined names
+  "I",     # import order
+  "B",     # flake8-bugbear: likely bugs
+  "UP",    # newer Python syntax
+  "SIM",   # simpler code
+  "RUF",   # Ruff's own rules
+  "ASYNC", # blocking calls in async code
+  "PL",    # Pylint
+  "PT",    # pytest style
+]
+ignore = [
+  "RUF012",  # Retailers declare their settings as class attributes; the base class marks them ClassVar.
+  "PLR2004", # HTTP status codes and small counts read better written out.
+  "PLR0911", # Limits on returns, branches, arguments and statements:
+  "PLR0912", #   long but straightforward functions are fine here.
+  "PLR0913",
+  "PLR0915",
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["custom_components", "scripts", "tests"]
+strict = true
+mypy_path = "."
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+# Optional Brotli decoders: only imported to see whether they are installed.
+module = ["brotli", "brotlicffi"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Test functions take pytest fixtures and need no annotations; their bodies
+# are still checked.
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[[tool.mypy.overrides]]
+# The Home Assistant test helpers ship without type information.
+module = ["pytest_homeassistant_custom_component.*"]
+ignore_missing_imports = true
+
+[tool.ruff.lint.isort]
+# The same import order as Home Assistant.
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["custom_components"]

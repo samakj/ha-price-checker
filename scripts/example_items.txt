@@ -1,0 +1,52 @@
+# One example item per retailer: retailer name, locale, item identifier.
+# Used by test_retailers.sh and add_example_items.py. Shops stop selling items:
+# when one is "not found", replace it with a current item. eBay and Etsy
+# listings end too soon to keep one here.
+
+amazon uk 1408855658
+ebay uk
+etsy global
+ikea uk 50636664
+
+aldi uk 000000000000227567
+asos uk 211187620
+b_and_q uk 5055999261715
+costco uk 486872
+dunelm uk 1000295925
+ebuyer uk 705541
+halfords uk vectorallseason4
+iceland uk 6556
+john_lewis uk 113381222
+marks_and_spencer uk fdp60760721
+morrisons uk 108305527
+ocado uk 699483011
+sainsburys uk sainsburys-standard-large-turkey-6-7-99kg
+scan uk asus-rog-astral-nvidia-geforce-rtx-5090-gaming-oc-32gb-gddr7-ray-tracing-graphics-card-21760-core-26
+superdrug uk 869924
+toolstation uk AC915
+waitrose uk 938203-836517-836518
+wickes uk 489502
+
+barnes_and_noble us 9798217118748
+best_buy us 6447384
+gamestop us 454308
+kroger us 0001111041700
+staples us 24610579
+ulta us pimprod2060498
+zappos us 7839419
+
+alternate de 100081554
+obi de 8200735
+tchibo de 129457247355
+thomann de alesis_nitro_max_kit
+zalando de nike-performance-everyday-cush-crew-3-pack-sportsocken-whiteblack-n1244d06l-a11
+castorama fr seche-serviettes-sauter-marapi-2/3410532200781
+ldlc fr PB00770905
+coolblue nl 952749
+praxis nl 10066476
+el_corte_ingles es electronica/A48667360
+euronics it 262009363
+unieuro it APLMHFA4TA
+komplett no 1328175
+power no 4532349
+morele pl 600891627

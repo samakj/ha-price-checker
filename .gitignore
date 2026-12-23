@@ -1,0 +1,7 @@
+# Development environment and tool output (see docs/development.md).
+.venv/
+pages/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

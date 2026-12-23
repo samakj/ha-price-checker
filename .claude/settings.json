@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/run_checks.sh\"",
+            "timeout": 300,
+            "statusMessage": "Formatting, linting and type checking"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "lineWidth": 120,
+  "indentWidth": 4,
+  "markdown": {
+    "textWrap": "maintain"
+  },
+  "json": {
+    "indentWidth": 2
+  },
+  "yaml": {
+    "indentWidth": 2
+  },
+  "includes": [
+    "**/*.{py,md,json,yaml,yml}"
+  ],
+  "excludes": [
+    ".venv",
+    "pages",
+    "**/__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache"
+  ],
+  "plugins": [
+    "npm:@dprint/ruff@0.12.6",
+    "npm:@dprint/markdown@0.31.0",
+    "npm:@dprint/json@0.28.3",
+    "npm:dprint-plugin-yaml@0.6.0"
+  ]
+}

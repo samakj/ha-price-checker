@@ -1,0 +1,32 @@
+{
+  "entity": {
+    "sensor": {
+      "price": {
+        "default": "mdi:tag-outline"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "number": {
+      "target_price": {
+        "default": "mdi:bullseye-arrow"
+      }
+    },
+    "binary_sensor": {
+      "below_target": {
+        "default": "mdi:tag-off-outline",
+        "state": {
+          "on": "mdi:tag-check"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh_item": {
+      "service": "mdi:refresh"
+    }
+  }
+}

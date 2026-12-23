@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add to Price Checker",
+        "description": "What would you like to add?",
+        "menu_options": {
+          "from_url": "An item: paste the product page address",
+          "manual_retailer": "An item: choose the retailer and enter the item identifier",
+          "api_keys": "Save or change a retailer's API keys"
+        }
+      },
+      "from_url": {
+        "title": "Add an item from its address",
+        "description": "Paste the address of the product page. Supported retailers: {retailers}. Retailers marked as needing API keys are read through the shop's own API: you will be asked for keys from the shop the first time.",
+        "data": {
+          "url": "Product page address",
+          "name": "Name"
+        },
+        "data_description": {
+          "url": "Copy it from your browser's address bar while viewing the product.",
+          "name": "Optional. Used for the device and sensor names. Defaults to the retailer, locale and item identifier."
+        }
+      },
+      "manual_retailer": {
+        "title": "Choose the retailer",
+        "data": {
+          "retailer": "Retailer"
+        }
+      },
+      "manual_item": {
+        "title": "Describe the {retailer} item",
+        "description": "{item_identifier_description}",
+        "data": {
+          "locale": "Locale",
+          "item_identifier": "Item identifier",
+          "name": "Name"
+        },
+        "data_description": {
+          "locale": "The regional shop, for example de for amazon.de.",
+          "name": "Optional. Used for the device and sensor names. Defaults to the retailer, locale and item identifier."
+        }
+      },
+      "item_api_keys": {
+        "title": "{retailer} needs API keys",
+        "description": "{retailer} is read through its own API, which needs keys from {retailer}. They are checked, then saved, so you only enter them once for all your {retailer} items.\n\n{instructions}",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "api_key": "API key",
+          "shared_secret": "Shared secret",
+          "location_id": "Store location ID"
+        }
+      },
+      "api_keys": {
+        "title": "Choose the retailer",
+        "description": "These retailers are read through the shop's own API, which needs keys from the shop. Keys are saved once and used for every item from that retailer. Saving keys for a retailer that already has some replaces them.",
+        "data": {
+          "retailer": "Retailer"
+        }
+      },
+      "api_keys_entry": {
+        "title": "{retailer} API keys",
+        "description": "{instructions}",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "api_key": "API key",
+          "shared_secret": "Shared secret",
+          "location_id": "Store location ID"
+        }
+      }
+    },
+    "error": {
+      "unsupported_url": "This address is not a product page of a supported retailer.",
+      "invalid_item_identifier": "This is not a valid item identifier for this retailer.",
+      "api_keys_rejected": "The shop's API rejected this. Check the value and try again.",
+      "cannot_connect": "Could not reach the shop's API. Try again later."
+    },
+    "abort": {
+      "already_configured": "This item is already being watched.",
+      "api_keys_updated": "The saved {retailer} API keys were replaced."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update interval",
+        "description": "Each check is scheduled after the interval plus or minus a random amount, so the shop does not see requests at exact, regular times.",
+        "data": {
+          "update_interval_minutes": "Update interval",
+          "update_interval_variation_percent": "Random variation"
+        },
+        "data_description": {
+          "update_interval_minutes": "Roughly how long to wait between price checks.",
+          "update_interval_variation_percent": "How far each wait may differ from the interval. With 360 minutes and 25%, each wait is between 270 and 450 minutes."
+        }
+      },
+      "change_api_keys": {
+        "title": "{retailer} API keys",
+        "description": "{instructions}\n\nLeave a secret empty to keep the saved one.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "api_key": "API key",
+          "shared_secret": "Shared secret",
+          "location_id": "Store location ID"
+        }
+      }
+    },
+    "error": {
+      "api_keys_rejected": "The shop's API rejected this. Check the value and try again.",
+      "cannot_connect": "Could not reach the shop's API. Try again later."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "price": {
+        "name": "Price"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh price"
+      }
+    },
+    "number": {
+      "target_price": {
+        "name": "Target price"
+      }
+    },
+    "binary_sensor": {
+      "below_target": {
+        "name": "Below target"
+      }
+    }
+  },
+  "services": {
+    "refresh_item": {
+      "name": "Refresh item",
+      "description": "Checks the price of the selected items now instead of waiting for the next scheduled check. Each check still waits for its turn on the shop's site, so it can take a minute or two to appear."
+    }
+  },
+  "exceptions": {
+    "no_items_selected": {
+      "message": "None of the selected entities belong to a loaded Price Checker item."
+    }
+  }
+}
